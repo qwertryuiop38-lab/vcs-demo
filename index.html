@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vanasthali Convent School | RBSE English &amp; Hindi Medium (Nursery to 12th)</title>
-  <meta name="description" content="Vanasthali Convent School — RBSE English &amp; Hindi Medium School from Nursery to Class 12th (Science &amp; Arts) with 5000+ students." />
+  <title>Vanasthali Convent School | RBSE English &amp; Hindi Medium</title>
+  <meta name="description" content="Vanasthali Convent School — RBSE English &amp; Hindi Medium School from Nursery to 12th (Science &amp; Arts) with 5,000+ students." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -13,12 +16,18 @@
   <div class="top-bar">
     <div class="container top-bar-inner">
       <div class="top-left">
-        <span class="demo-pill">PROPOSED DEMO</span>
-        <span>RBSE Affiliated &bull; English &amp; Hindi Medium</span>
+        <span class="demo-pill">DEMO V2.0</span>
+        <span class="office-status" id="officeStatus">
+          <span class="status-dot"></span>
+          <span id="officeStatusText">Checking Office Status...</span>
+        </span>
       </div>
       <div class="top-right">
-        <span>Office: Mon–Sat, 8:00 AM – 2:30 PM</span>
-        <a href="#admission" class="top-cta">Admissions Open 2026–27</a>
+        <span data-i18n="topMedium">RBSE &bull; English &amp; Hindi Medium</span>
+        <div class="lang-switch" role="group" aria-label="Language Switch">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
+        </div>
       </div>
     </div>
   </div>
@@ -28,44 +37,52 @@
     <div class="container nav-inner">
       <a href="#home" class="brand">
         <svg viewBox="0 0 64 64" width="44" height="44" fill="none" aria-hidden="true">
-          <path d="M32 4L56 13V30C56 45 45.5 55.5 32 60C18.5 55.5 8 45 8 30V13L32 4Z" fill="#9B1C1C" stroke="#D4AF37" stroke-width="3"/>
-          <path d="M20 26L32 20L44 26L32 32L20 26Z" fill="#D4AF37"/>
-          <path d="M23 30V39C23 41 27 43 32 43C37 43 41 41 41 39V30" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-          <text x="32" y="52" text-anchor="middle" fill="#FDE68A" font-size="9" font-weight="700" font-family="sans-serif">VCS</text>
+          <defs>
+            <linearGradient id="crestRed" x1="0" y1="0" x2="64" y2="64">
+              <stop offset="0%" stop-color="#7F1D1D" />
+              <stop offset="100%" stop-color="#B91C1C" />
+            </linearGradient>
+          </defs>
+          <path d="M32 4L56 13V30C56 45 45.5 55.5 32 60C18.5 55.5 8 45 8 30V13L32 4Z" fill="url(#crestRed)" stroke="#D4AF37" stroke-width="3" />
+          <path d="M19 26L32 19L45 26L32 33L19 26Z" fill="#D4AF37" />
+          <path d="M23 31V39C23 41 27 43 32 43C37 43 41 41 41 39V31" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" />
+          <text x="32" y="52.5" text-anchor="middle" fill="#FEF08A" font-size="9" font-weight="800" font-family="sans-serif">VCS</text>
         </svg>
         <div class="brand-text">
-          <h1>Vanasthali Convent School</h1>
-          <p>Nursery to 12th (Science &amp; Arts) &bull; RBSE</p>
+          <h1 data-i18n="schoolName">Vanasthali Convent School</h1>
+          <p data-i18n="schoolSub">Nursery to 12th (Science &amp; Arts) &bull; RBSE</p>
         </div>
       </a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-
       <nav class="nav-links" id="navLinks">
-        <a href="#home">Home</a>
-        <a href="#notices">Notice Board</a>
-        <a href="#about">About</a>
-        <a href="#academics">Academics</a>
-        <a href="#facilities">Facilities</a>
-        <a href="#contact">Contact</a>
-        <a href="#admission" class="btn btn-gold btn-sm">Admission Enquiry</a>
+        <a href="#notices" data-i18n="navNotices">Notices</a>
+        <a href="#academics" data-i18n="navAcademics">Streams</a>
+        <a href="#gallery" data-i18n="navGallery">Campus</a>
+        <a href="#faq" data-i18n="navFaq">FAQ</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+        <a href="#admission" class="btn btn-gold btn-sm" data-i18n="navApply">Admission Enquiry</a>
       </nav>
+
+      <div class="nav-mobile-right">
+        <button type="button" class="lang-chip-mobile" id="mobileLangBtn" aria-label="Switch Language">हिंदी</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <!-- Live Notice Ticker -->
   <div class="ticker-bar" aria-label="Latest Announcements">
     <div class="container ticker-inner">
-      <span class="ticker-label">UPDATES</span>
+      <span class="ticker-label" data-i18n="tickerLabel">LIVE</span>
       <div class="ticker-track">
         <div class="ticker-content">
-          <span>Admissions Open for Session 2026–27 (Nursery to 12th — Science &amp; Arts, English &amp; Hindi Medium)</span>
+          <span data-i18n="tick1">Admissions Open for Session 2026–27 (Nursery to 12th — Science &amp; Arts)</span>
           <span>&bull;</span>
-          <span>RBSE Board Exam Preparation Classes &amp; Weekly Test Series Active</span>
+          <span data-i18n="tick2">Separate Dedicated Wings for RBSE English &amp; Hindi Medium</span>
           <span>&bull;</span>
-          <span>Send Direct Admission Enquiry on WhatsApp Below</span>
+          <span data-i18n="tick3">Parents-Only Digital Notice Board &amp; Direct WhatsApp Enquiry</span>
         </div>
       </div>
     </div>
@@ -73,286 +90,354 @@
 
   <!-- Hero Section -->
   <section class="hero" id="home">
-    <div class="hero-pattern" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-grid-bg" aria-hidden="true"></div>
     <div class="container hero-grid">
-      <div class="hero-content">
+      <div class="hero-content reveal">
         <div class="hero-badges">
-          <span class="badge-gold">RBSE Affiliated</span>
-          <span class="badge-outline">English &amp; Hindi Medium</span>
+          <span class="badge-gold" data-i18n="heroBadge1">RBSE Affiliated</span>
+          <span class="badge-glass" data-i18n="heroBadge2">English &amp; Hindi Medium</span>
+          <span class="badge-glass" data-i18n="heroBadge3">5,000+ Students</span>
         </div>
-        <h2>Shaping Bright Futures With Discipline, Values &amp; Excellence</h2>
-        <p class="hero-desc">
-          Trusted by thousands of families, <strong>Vanasthali Convent School</strong> offers complete schooling from
-          <strong>Nursery to Class 12th (Science &amp; Arts)</strong> with dedicated faculty, structured academics, and a safe campus.
+        <h2 data-i18n="heroTitle">Discipline, Values &amp; Academic Excellence Under One Roof</h2>
+        <p class="hero-desc" data-i18n="heroDesc">
+          Trusted by thousands of families, Vanasthali Convent School delivers complete RBSE education from Nursery to Class 12th (Science &amp; Arts) with strong faculty, practical labs, and a safe campus.
         </p>
         <div class="hero-actions">
-          <a href="#admission" class="btn btn-gold">Apply via WhatsApp</a>
-          <a href="#notices" class="btn btn-light-outline">View Notice Board</a>
+          <a href="#admission" class="btn btn-gold" data-i18n="heroCta1">Apply for Admission &rarr;</a>
+          <a href="#notices" class="btn btn-glass" data-i18n="heroCta2">Check Notices</a>
         </div>
       </div>
 
-      <div class="hero-card">
-        <div class="hero-card-header">
-          <span class="dot-live"></span>
-          <span>Session 2026–27 Highlights</span>
+      <!-- Hero Highlight Glass Card -->
+      <div class="hero-card reveal">
+        <div class="hero-card-head">
+          <div>
+            <span class="mini-label" data-i18n="portalLabel">SCHOOL PORTAL PREVIEW</span>
+            <h3 data-i18n="portalTitle">Session 2026–27 At A Glance</h3>
+          </div>
+          <span class="shield-badge" aria-hidden="true">★</span>
         </div>
-        <ul class="hero-checklist">
-          <li><strong>5,000+ Active Students</strong> across Primary, Secondary &amp; Senior Secondary wings</li>
-          <li><strong>Dual Medium Strength:</strong> Dedicated sections for both English &amp; Hindi Medium</li>
-          <li><strong>Class 11th &amp; 12th Streams:</strong> Science (PCM / PCB) &amp; Arts</li>
-          <li><strong>Strong RBSE Results:</strong> Weekly tests, doubt sessions &amp; practical labs</li>
-        </ul>
-        <div class="hero-card-footer">
-          <span>Campus Photo Placeholder</span>
-          <small>Approval ke baad official school building photo yahan lagegi</small>
+        <div class="hero-feature-list">
+          <div class="hf-item">
+            <span class="hf-icon">🎓</span>
+            <div>
+              <strong data-i18n="hf1t">Dual Medium Classes</strong>
+              <p data-i18n="hf1d">English &amp; Hindi Medium separate batches</p>
+            </div>
+          </div>
+          <div class="hf-item">
+            <span class="hf-icon">🔬</span>
+            <div>
+              <strong data-i18n="hf2t">Science &amp; Arts Streams</strong>
+              <p data-i18n="hf2d">PCM, PCB &amp; Humanities for Class 11th–12th</p>
+            </div>
+          </div>
+          <div class="hf-item">
+            <span class="hf-icon">🛡️</span>
+            <div>
+              <strong data-i18n="hf3t">Parents-First Portal</strong>
+              <p data-i18n="hf3d">Zero distracting feeds or games — only real school info</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Animated Stats Strip -->
+    <!-- Floating Stats Strip -->
     <div class="container stats-wrapper">
-      <div class="stats-grid">
+      <div class="stats-grid reveal">
         <div class="stat-box">
-          <div class="stat-number"><span class="counter" data-target="5000">0</span>+</div>
-          <div class="stat-label">Students Enrolled</div>
+          <div class="stat-number"><span class="counter" data-target="5000">5,000</span>+</div>
+          <div class="stat-label" data-i18n="stat1">Students Enrolled</div>
         </div>
         <div class="stat-box">
-          <div class="stat-number">Nursery–12th</div>
-          <div class="stat-label">Complete RBSE Schooling</div>
+          <div class="stat-number" data-i18n="stat2Val">Nursery–12th</div>
+          <div class="stat-label" data-i18n="stat2">Complete Schooling</div>
         </div>
         <div class="stat-box">
-          <div class="stat-number">2 Mediums</div>
-          <div class="stat-label">English &amp; Hindi Medium</div>
+          <div class="stat-number" data-i18n="stat3Val">2 Mediums</div>
+          <div class="stat-label" data-i18n="stat3">English &amp; Hindi</div>
         </div>
         <div class="stat-box">
-          <div class="stat-number">Science &amp; Arts</div>
-          <div class="stat-label">Class 11th &amp; 12th Streams</div>
+          <div class="stat-number" data-i18n="stat4Val">Sci &amp; Arts</div>
+          <div class="stat-label" data-i18n="stat4">Senior Secondary</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Digital Notice Board -->
+  <!-- Quick App-Like Shortcuts -->
+  <section class="quick-strip">
+    <div class="container">
+      <div class="quick-grid">
+        <a href="#notices" class="quick-tile">
+          <span class="qt-icon">📢</span>
+          <span data-i18n="qtNotices">Notices</span>
+        </a>
+        <a href="#academics" class="quick-tile">
+          <span class="qt-icon">📚</span>
+          <span data-i18n="qtStreams">Streams</span>
+        </a>
+        <a href="#gallery" class="quick-tile">
+          <span class="qt-icon">🏫</span>
+          <span data-i18n="qtCampus">Campus</span>
+        </a>
+        <a href="#facilities" class="quick-tile">
+          <span class="qt-icon">🚌</span>
+          <span data-i18n="qtFacilities">Facilities</span>
+        </a>
+        <a href="#admission" class="quick-tile quick-accent">
+          <span class="qt-icon">📝</span>
+          <span data-i18n="qtApply">Admission</span>
+        </a>
+        <a href="#faq" class="quick-tile">
+          <span class="qt-icon">❓</span>
+          <span data-i18n="qtFaq">Parent FAQ</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Digital Notice Board with Live Search -->
   <section class="section" id="notices">
     <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Digital Notice Board</span>
-        <h3>Latest School Circulars &amp; Announcements</h3>
-        <p>Parents aur students ke liye sabhi zaroori updates ek jagah. Kisi bhi notice par click karke poora circular padhein.</p>
+      <div class="section-header reveal">
+        <span class="section-tag" data-i18n="noticeTag">Digital Notice Board</span>
+        <h3 data-i18n="noticeHeading">Latest Circulars, Exams &amp; Holidays</h3>
+        <p data-i18n="noticeSub">Search karein ya category filter chunein — kisi bhi notice par click karke poora circular padhein aur share karein.</p>
       </div>
 
-      <div class="notice-filters" role="tablist" aria-label="Notice Categories">
-        <button class="filter-btn active" data-filter="all">All Notices</button>
-        <button class="filter-btn" data-filter="admission">Admissions</button>
-        <button class="filter-btn" data-filter="exam">Exams</button>
-        <button class="filter-btn" data-filter="event">Holidays &amp; Events</button>
+      <div class="notice-toolbar reveal">
+        <div class="search-box">
+          <span aria-hidden="true">🔍</span>
+          <input type="search" id="noticeSearch" placeholder="Search notices (e.g. PTM, Exam, Uniform)..." aria-label="Search school notices" />
+        </div>
+        <div class="notice-filters" role="tablist" aria-label="Notice Categories">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="admission">Admission</button>
+          <button type="button" class="filter-btn" data-filter="exam">Exams</button>
+          <button type="button" class="filter-btn" data-filter="event">Events</button>
+        </div>
       </div>
 
-      <div class="notice-grid">
-        <article class="notice-card" data-category="admission" data-title="Admissions Open for Session 2026–27" data-date="12 Dec 2026" data-detail="Nursery se Class 12th (Science aur Arts) ke liye English aur Hindi dono mediums me naye admissions shuru ho chuke hain. Parents neeche diye gaye WhatsApp Admission Enquiry form se seedha office se sampark kar sakte hain ya 8:00 AM se 2:30 PM ke beech school campus visit kar sakte hain.">
+      <div class="notice-grid" id="noticeGrid">
+        <article class="notice-card reveal" data-category="admission" data-title="Admissions Open for Session 2026–27" data-date="18 Dec 2026" data-detail="Nursery se Class 12th (Science aur Arts) ke liye English aur Hindi dono mediums me naye admissions ke registrations start ho chuke hain. Parents neeche diye gaye Admission Enquiry form se seedha details prepare kar sakte hain ya Mon–Sat (8:00 AM – 2:30 PM) office visit karein.">
           <div class="notice-meta">
             <span class="notice-cat cat-admission">Admission</span>
-            <span class="notice-date">12 Dec 2026</span>
+            <span class="notice-date">18 Dec 2026</span>
           </div>
           <h4>Admissions Open for Session 2026–27 (English &amp; Hindi Medium)</h4>
-          <p>Nursery se 12th (Science &amp; Arts) ke liye naye registrations start ho chuke hain.</p>
-          <button class="notice-read-btn" type="button">Read Full Notice &rarr;</button>
+          <p>Nursery se 12th (Science &amp; Arts) ke liye registrations start — documents list neeche dekhein.</p>
+          <button class="notice-read-btn" type="button">Read Circular &rarr;</button>
         </article>
 
-        <article class="notice-card" data-category="exam" data-title="RBSE Class 10th &amp; 12th Pre-Board Schedule" data-date="08 Dec 2026" data-detail="RBSE Class 10th aur 12th (Science &amp; Arts) ke Pre-Board exams agle mahine se start honge. Sabhi students ko complete red school uniform aur ID card ke sath exam se 20 minute pehle school pahunchna anivarya hai.">
+        <article class="notice-card reveal" data-category="exam" data-title="RBSE Class 10th &amp; 12th Pre-Board Guidelines" data-date="14 Dec 2026" data-detail="RBSE Class 10th aur 12th (Science &amp; Arts) ke Pre-Board exams ke liye sabhi students ko complete red school uniform aur ID card ke sath exam se 20 minute pehle campus pahunchna anivarya hai. Final timetable school notice board aur class teacher dwara jaari hoga.">
           <div class="notice-meta">
             <span class="notice-cat cat-exam">Exam</span>
-            <span class="notice-date">08 Dec 2026</span>
+            <span class="notice-date">14 Dec 2026</span>
           </div>
-          <h4>RBSE Class 10th &amp; 12th Pre-Board Exam Notice</h4>
-          <p>Science aur Arts streams ke Pre-Board exams aur practical dates ki guidelines.</p>
-          <button class="notice-read-btn" type="button">Read Full Notice &rarr;</button>
+          <h4>RBSE Class 10th &amp; 12th Pre-Board Guidelines</h4>
+          <p>Science &amp; Arts streams ke Pre-Board exams aur practical dates se judi mahatvapurna soochna.</p>
+          <button class="notice-read-btn" type="button">Read Circular &rarr;</button>
         </article>
 
-        <article class="notice-card" data-category="event" data-title="Parent-Teacher Meeting (PTM) Announcement" data-date="05 Dec 2026" data-detail="Sabhi classes (Nursery se 12th) ke liye Parent-Teacher Meeting agle Saturday subah 9:00 AM se 1:00 PM tak campus me aayojit ki jayegi. Parents se anurodh hai ki student ki progress report aur attendance check karne zaroor aayein.">
+        <article class="notice-card reveal" data-category="event" data-title="Parent-Teacher Meeting (PTM) Schedule" data-date="10 Dec 2026" data-detail="Sabhi classes (Nursery se 12th) ke liye agle Saturday subah 9:00 AM se 1:00 PM tak PTM rakhi jayegi. Parents se nivedan hai ki apni class wing me aakar student ki progress report, attendance aur test copies zaroor dekhein.">
           <div class="notice-meta">
-            <span class="notice-cat cat-event">Event</span>
-            <span class="notice-date">05 Dec 2026</span>
+            <span class="notice-cat cat-event">PTM</span>
+            <span class="notice-date">10 Dec 2026</span>
           </div>
           <h4>Parent-Teacher Meeting (PTM) — Saturday 9:00 AM</h4>
-          <p>Parents apni class wing me aakar student ki monthly progress report check karein.</p>
-          <button class="notice-read-btn" type="button">Read Full Notice &rarr;</button>
+          <p>Monthly progress report, attendance aur exam preparation discussion ke liye zaroor padharein.</p>
+          <button class="notice-read-btn" type="button">Read Circular &rarr;</button>
         </article>
 
-        <article class="notice-card" data-category="event" data-title="Winter Red Uniform &amp; Timing Guidelines" data-date="01 Dec 2026" data-detail="Sardi badhne ke karan sabhi students ko complete red winter uniform (sweater/blazer aur ID card ke sath) pehen kar aana anivarya hai. Timing ya holiday me koi bhi update yahan digital notice board par diya jayega.">
+        <article class="notice-card reveal" data-category="event" data-title="Winter Red Uniform &amp; Morning Timing Update" data-date="06 Dec 2026" data-detail="Sardi ke mausam me sabhi students ko complete red winter uniform (sweater/blazer, tie aur ID card ke sath) pehen kar aana zaroori hai. School timing ya sheetkalin chhutti me koi bhi official badlav hone par sabse pehle is Digital Notice Board par update diya jayega.">
           <div class="notice-meta">
             <span class="notice-cat cat-event">Circular</span>
-            <span class="notice-date">01 Dec 2026</span>
+            <span class="notice-date">06 Dec 2026</span>
           </div>
-          <h4>Winter Red Uniform &amp; School Timing Update</h4>
-          <p>Sabhi students ke liye complete red winter uniform aur ID card zaroori hai.</p>
-          <button class="notice-read-btn" type="button">Read Full Notice &rarr;</button>
+          <h4>Winter Red Uniform &amp; Morning Timing Update</h4>
+          <p>Sabhi students ke liye complete red winter uniform aur ID card anivarya rahega.</p>
+          <button class="notice-read-btn" type="button">Read Circular &rarr;</button>
         </article>
       </div>
+      <p class="no-results hidden" id="noNoticeMsg">Is search ke liye koi notice nahi mila. Doosra keyword try karein.</p>
     </div>
   </section>
 
-  <!-- About & Principal Message -->
-  <section class="section section-tinted" id="about">
-    <div class="container about-grid">
-      <div class="about-text">
-        <span class="section-tag">About Our School</span>
-        <h3>A Legacy of Trust for 5,000+ Young Minds</h3>
-        <p>
-          <strong>Vanasthali Convent School</strong> kshetra ke sabse bade aur bharosemand RBSE schools me se ek hai.
-          Yahan <strong>5,000 se adhik students</strong> discipline, sanskar aur quality education ke sath apna future bana rahe hain.
-        </p>
-        <p>
-          Hamara focus sirf syllabus complete karwana nahi, balki har student ko <strong>English aur Hindi dono mediums</strong> me
-          strong foundation, board confidence aur competitive mindset dena hai.
-        </p>
-        <div class="about-highlights">
-          <div class="highlight-item">
-            <strong>Red Uniform Identity</strong>
-            <span>Discipline, unity aur school pride ki pehchan</span>
-          </div>
-          <div class="highlight-item">
-            <strong>Experienced Faculty</strong>
-            <span>Science, Maths aur Arts ke dedicated subject teachers</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="principal-card">
-        <div class="principal-top">
-          <div class="avatar-placeholder" aria-hidden="true">P</div>
-          <div>
-            <h4>Principal's Message</h4>
-            <span>Vanasthali Convent School</span>
-          </div>
-        </div>
-        <blockquote>
-          "Shiksha ka asli maksad sirf achhe number lana nahi, balki ek zimmedar, aatmvishwasi aur safal insaan banana hai.
-          Vanasthali Convent School me hum har bachhe ki kshamta ko pehchankar use sahi disha dete hain."
-        </blockquote>
-        <p class="placeholder-note">* Official Principal name &amp; photo school approval ke baad add ki jayegi.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Academics & Streams -->
-  <section class="section" id="academics">
+  <!-- Interactive Academic Wing & Stream Explorer -->
+  <section class="section section-tinted" id="academics">
     <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Academics (RBSE Pattern)</span>
-        <h3>Complete Schooling from Nursery to Class 12th</h3>
-        <p>English aur Hindi medium ke alag sections, aur Senior Secondary me Science aur Arts streams.</p>
+      <div class="section-header reveal">
+        <span class="section-tag" data-i18n="acadTag">Academic Explorer</span>
+        <h3 data-i18n="acadHeading">Explore Wings &amp; Streams (Nursery to 12th)</h3>
+        <p data-i18n="acadSub">Neeche kisi bhi wing ya stream tab par click karke medium, subjects aur padhai ka pattern dekhein.</p>
       </div>
 
-      <div class="cards-grid-3">
-        <div class="academic-card">
-          <div class="card-badge">Foundation Wing</div>
-          <h4>Nursery to Class 8th</h4>
-          <p>Activity-based learning, strong reading-writing base, spoken English focus aur regular unit tests.</p>
-          <ul>
-            <li>Separate English &amp; Hindi Medium Sections</li>
-            <li>Basic Computer &amp; General Knowledge</li>
-            <li>Regular Homework &amp; Parent Updates</li>
-          </ul>
-        </div>
+      <div class="tab-bar reveal" role="tablist" aria-label="Academic Wings">
+        <button type="button" class="tab-btn active" data-tab="foundation">Nursery–8th</button>
+        <button type="button" class="tab-btn" data-tab="secondary">9th–10th (RBSE)</button>
+        <button type="button" class="tab-btn" data-tab="science">11th–12th Science</button>
+        <button type="button" class="tab-btn" data-tab="arts">11th–12th Arts</button>
+      </div>
 
-        <div class="academic-card">
-          <div class="card-badge">Secondary Wing</div>
-          <h4>Class 9th &amp; 10th (RBSE)</h4>
-          <p>Board exam oriented preparation, Maths &amp; Science concept clarity, aur weekly chapter-wise tests.</p>
-          <ul>
-            <li>Complete RBSE Syllabus &amp; Model Papers</li>
-            <li>Extra Doubt Clearing &amp; Revision Batches</li>
-            <li>Board Merit Focus &amp; Career Guidance</li>
-          </ul>
-        </div>
-
-        <div class="academic-card featured-card">
-          <div class="card-badge badge-gold-solid">Senior Secondary</div>
-          <h4>Class 11th &amp; 12th</h4>
-          <p>Board toppers aur competitive foundation (JEE, NEET, NDA, UPSC) ke liye dedicated streams.</p>
-          <ul>
-            <li><strong>Science Stream:</strong> Physics, Chemistry, Maths / Biology</li>
-            <li><strong>Arts Stream:</strong> History, Geography, Political Science, Literature</li>
-            <li>Dedicated Practical Labs &amp; Pre-Board Series</li>
-          </ul>
-        </div>
+      <div class="tab-panel-card reveal" id="streamPanel">
+        <!-- Populated dynamically via script.js for crisp tab transitions -->
       </div>
     </div>
   </section>
 
-  <!-- Campus Facilities -->
+  <!-- Virtual Campus Gallery (Vector Placeholder Ready for Official Photos) -->
+  <section class="section" id="gallery">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag" data-i18n="galTag">Virtual Campus Preview</span>
+        <h3 data-i18n="galHeading">Designed for Real Campus Photos</h3>
+        <p data-i18n="galSub">Approval milne par yahan school ki asli photos lagengi. Kisi bhi card par click karke Lightbox preview dekhein.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <button type="button" class="gallery-card reveal" data-label="Main Campus Building" data-note="Official school building front photo approval ke baad yahan upload hogi.">
+          <div class="gal-art gal-campus">
+            <svg viewBox="0 0 320 190" fill="none" aria-hidden="true">
+              <rect width="320" height="190" fill="#7F1D1D"/>
+              <circle cx="265" cy="42" r="24" fill="#D4AF37" opacity="0.35"/>
+              <rect x="42" y="72" width="236" height="90" rx="6" fill="#FFFFFF" opacity="0.95"/>
+              <polygon points="160,34 292,76 28,76" fill="#D4AF37"/>
+              <rect x="138" y="114" width="44" height="48" rx="4" fill="#9B1C1C"/>
+              <rect x="66" y="92" width="28" height="24" rx="3" fill="#FEE2E2" stroke="#9B1C1C" stroke-width="2"/>
+              <rect x="226" y="92" width="28" height="24" rx="3" fill="#FEE2E2" stroke="#9B1C1C" stroke-width="2"/>
+              <rect x="66" y="128" width="28" height="20" rx="3" fill="#FEE2E2" stroke="#9B1C1C" stroke-width="2"/>
+              <rect x="226" y="128" width="28" height="20" rx="3" fill="#FEE2E2" stroke="#9B1C1C" stroke-width="2"/>
+              <rect x="18" y="160" width="284" height="12" rx="6" fill="#D4AF37"/>
+            </svg>
+            <span class="gal-badge">Demo Slot 1</span>
+          </div>
+          <div class="gal-meta">
+            <strong>Main Campus Building</strong>
+            <span>Tap to preview &rarr;</span>
+          </div>
+        </button>
+
+        <button type="button" class="gallery-card reveal" data-label="Physics, Chemistry &amp; Biology Labs" data-note="Practical laboratory aur apparatus photos yahan add ki jayengi.">
+          <div class="gal-art">
+            <svg viewBox="0 0 320 190" fill="none" aria-hidden="true">
+              <rect width="320" height="190" fill="#991B1B"/>
+              <rect x="34" y="142" width="252" height="14" rx="5" fill="#D4AF37"/>
+              <path d="M110 48H134V88L158 138H86L110 88V48Z" fill="#FEF3C7" stroke="#D4AF37" stroke-width="4"/>
+              <path d="M98 112H146L154 134H90L98 112Z" fill="#DC2626" opacity="0.8"/>
+              <rect x="190" y="60" width="24" height="80" rx="12" fill="#FFFFFF" stroke="#D4AF37" stroke-width="4"/>
+              <circle cx="202" cy="116" r="6" fill="#9B1C1C"/>
+              <circle cx="122" cy="70" r="5" fill="#FEF08A"/>
+              <circle cx="132" cy="56" r="3.5" fill="#FEF08A"/>
+            </svg>
+            <span class="gal-badge">Demo Slot 2</span>
+          </div>
+          <div class="gal-meta">
+            <strong>Science Laboratories</strong>
+            <span>Tap to preview &rarr;</span>
+          </div>
+        </button>
+
+        <button type="button" class="gallery-card reveal" data-label="Computer Lab &amp; Rich Library" data-note="Smart computer systems aur RBSE reference library ki real photos yahan lagengi.">
+          <div class="gal-art">
+            <svg viewBox="0 0 320 190" fill="none" aria-hidden="true">
+              <rect width="320" height="190" fill="#450A0A"/>
+              <rect x="52" y="48" width="132" height="88" rx="8" fill="#1E293B" stroke="#D4AF37" stroke-width="4"/>
+              <rect x="64" y="60" width="108" height="60" rx="4" fill="#FEF2F2"/>
+              <rect x="76" y="72" width="54" height="8" rx="4" fill="#9B1C1C"/>
+              <rect x="76" y="88" width="82" height="6" rx="3" fill="#CBD5E1"/>
+              <rect x="76" y="100" width="64" height="6" rx="3" fill="#D4AF37"/>
+              <rect x="104" y="136" width="28" height="12" fill="#D4AF37"/>
+              <rect x="86" y="146" width="64" height="8" rx="4" fill="#D4AF37"/>
+              <rect x="208" y="62" width="18" height="92" rx="3" fill="#B91C1C"/>
+              <rect x="230" y="50" width="20" height="104" rx="3" fill="#D4AF37"/>
+              <rect x="254" y="70" width="18" height="84" rx="3" fill="#FFFFFF"/>
+            </svg>
+            <span class="gal-badge">Demo Slot 3</span>
+          </div>
+          <div class="gal-meta">
+            <strong>Computer Lab &amp; Library</strong>
+            <span>Tap to preview &rarr;</span>
+          </div>
+        </button>
+
+        <button type="button" class="gallery-card reveal" data-label="Sports Playground &amp; Annual Events" data-note="Sports Day, Assembly aur Cultural events ki school photos yahan add hongi.">
+          <div class="gal-art">
+            <svg viewBox="0 0 320 190" fill="none" aria-hidden="true">
+              <rect width="320" height="190" fill="#7F1D1D"/>
+              <path d="M126 52H194V92C194 112 179 128 160 128C141 128 126 112 126 92V52Z" fill="#D4AF37"/>
+              <path d="M126 64H106C106 86 114 96 126 96" stroke="#FEF08A" stroke-width="6" stroke-linecap="round"/>
+              <path d="M194 64H214C214 86 206 96 194 96" stroke="#FEF08A" stroke-width="6" stroke-linecap="round"/>
+              <rect x="150" y="126" width="20" height="22" fill="#D4AF37"/>
+              <rect x="122" y="146" width="76" height="14" rx="4" fill="#FFFFFF"/>
+              <text x="160" y="96" text-anchor="middle" fill="#7F1D1D" font-size="24" font-weight="800" font-family="sans-serif">★</text>
+            </svg>
+            <span class="gal-badge">Demo Slot 4</span>
+          </div>
+          <div class="gal-meta">
+            <strong>Sports &amp; Achievements</strong>
+            <span>Tap to preview &rarr;</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Facilities -->
   <section class="section section-tinted" id="facilities">
     <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Campus Facilities</span>
-        <h3>Modern Facilities for Holistic Growth</h3>
-        <p>Bade campus me padhai, practical learning aur safety ke liye zaroori sabhi suvidhayein.</p>
+      <div class="section-header reveal">
+        <span class="section-tag" data-i18n="facTag">Campus Facilities</span>
+        <h3 data-i18n="facHeading">Safe &amp; Complete Learning Environment</h3>
       </div>
 
       <div class="facilities-grid">
-        <div class="facility-card">
-          <div class="facility-icon" aria-hidden="true">🧪</div>
-          <h4>Science Labs</h4>
-          <p>Physics, Chemistry aur Biology practicals ke liye well-equipped alag laboratories.</p>
-        </div>
-        <div class="facility-card">
-          <div class="facility-icon" aria-hidden="true">💻</div>
-          <h4>Computer Lab</h4>
-          <p>Digital literacy aur modern IT learning ke liye dedicated computer systems.</p>
-        </div>
-        <div class="facility-card">
-          <div class="facility-icon" aria-hidden="true">📚</div>
-          <h4>Rich Library</h4>
-          <p>RBSE reference books, competitive guides aur Hindi-English literature ka collection.</p>
-        </div>
-        <div class="facility-card">
-          <div class="facility-icon" aria-hidden="true">🚌</div>
-          <h4>Safe Bus Transport</h4>
-          <p>Aas-paas ke sabhi mukhya routes aur gaon ke liye safe school bus suvidha.</p>
-        </div>
-        <div class="facility-card">
-          <div class="facility-icon" aria-hidden="true">🏆</div>
-          <h4>Sports &amp; Playground</h4>
-          <p>Cricket, Volleyball, Athletics aur Annual Sports Meet ke liye bada maidan.</p>
-        </div>
-        <div class="facility-card">
-          <div class="facility-icon" aria-hidden="true">🛡️</div>
-          <h4>CCTV &amp; Discipline</h4>
-          <p>Safe campus monitoring, clean drinking water aur anushasit vatavaran.</p>
-        </div>
+        <div class="facility-card reveal"><span>🧪</span><h4>Science Labs</h4><p>Physics, Chemistry aur Biology practicals ke liye equipped labs.</p></div>
+        <div class="facility-card reveal"><span>💻</span><h4>Computer Lab</h4><p>Modern digital skills aur practical computer training.</p></div>
+        <div class="facility-card reveal"><span>📚</span><h4>Library</h4><p>RBSE guides, reference books aur literature ka collection.</p></div>
+        <div class="facility-card reveal"><span>🚌</span><h4>Bus Transport</h4><p>Aas-paas ke mukhya routes ke liye safe transport suvidha.</p></div>
+        <div class="facility-card reveal"><span>🏆</span><h4>Sports Ground</h4><p>Cricket, Volleyball, Athletics aur Annual Sports Meet.</p></div>
+        <div class="facility-card reveal"><span>🛡️</span><h4>CCTV &amp; Discipline</h4><p>Monitored campus safety aur anushasit vatavaran.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- WhatsApp Admission Enquiry Form -->
+  <!-- Admission Form with Safe Demo Mode Preview -->
   <section class="section" id="admission">
     <div class="container admission-grid">
-      <div class="admission-info">
-        <span class="section-tag">Online Admission Enquiry</span>
-        <h3>Apply for Session 2026–27 in 1 Minute</h3>
-        <p>
-          Neeche diya gaya form bharein aur <strong>Send Enquiry on WhatsApp</strong> button dabayein. Poori student details
-          formatted message ban kar seedha school office ke WhatsApp par khul jayegi.
-        </p>
+      <div class="admission-info reveal">
+        <span class="section-tag" data-i18n="admTag">Online Admission Enquiry</span>
+        <h3 data-i18n="admHeading">Apply for Session 2026–27 in 1 Minute</h3>
+        <p data-i18n="admSub">Form bharte hi ek clean formatted WhatsApp message ready ho jayega. Is demo version me submit karne par seedha Preview Popup khulega taaki koi message galat number par na jaye.</p>
         <div class="doc-box">
-          <h4>Admission Ke Liye Zaroori Documents</h4>
+          <h4 data-i18n="docHeading">Zaroori Documents Checklist</h4>
           <ul>
             <li>Student ke 2 Passport Size Photos</li>
             <li>Aadhaar Card / Birth Certificate copy</li>
-            <li>Previous Class Marksheet &amp; Transfer Certificate (TC)</li>
+            <li>Pichli class ki Marksheet &amp; Transfer Certificate (TC)</li>
           </ul>
+        </div>
+        <div class="principal-mini">
+          <div class="avatar-mini" aria-hidden="true">P</div>
+          <div>
+            <strong>Principal's Vision</strong>
+            <p>"Anushasan, sanskar aur mazboot shiksha ke sath har student ko aage badhana."</p>
+          </div>
         </div>
       </div>
 
-      <div class="form-card">
-        <h4>Admission Enquiry Form</h4>
+      <div class="form-card reveal">
+        <div class="form-card-head">
+          <h4 data-i18n="formTitle">Admission Enquiry Form</h4>
+          <span class="safe-pill">Safe Demo Mode</span>
+        </div>
         <form id="admissionForm" novalidate>
           <div class="form-group">
             <label for="studentName">Student's Full Name *</label>
             <input type="text" id="studentName" placeholder="e.g. Aarav Sharma" required />
           </div>
-
           <div class="form-row">
             <div class="form-group">
               <label for="parentName">Father / Guardian Name *</label>
@@ -360,10 +445,9 @@
             </div>
             <div class="form-group">
               <label for="parentPhone">Mobile Number *</label>
-              <input type="tel" id="parentPhone" placeholder="10-digit mobile number" maxlength="10" required />
+              <input type="tel" id="parentPhone" placeholder="10-digit number" maxlength="10" required />
             </div>
           </div>
-
           <div class="form-row">
             <div class="form-group">
               <label for="classSelect">Class Applying For *</label>
@@ -381,7 +465,7 @@
               </select>
             </div>
             <div class="form-group">
-              <label for="mediumSelect">Preferred Medium *</label>
+              <label for="mediumSelect">Medium *</label>
               <select id="mediumSelect" required>
                 <option value="">-- Select Medium --</option>
                 <option value="English Medium">English Medium</option>
@@ -389,56 +473,90 @@
               </select>
             </div>
           </div>
-
           <div class="form-group">
             <label for="extraNotes">Village / Area or Query (Optional)</label>
-            <textarea id="extraNotes" rows="2" placeholder="Bus route ya fees se juda koi sawal likhein..."></textarea>
+            <textarea id="extraNotes" rows="2" placeholder="Bus route ya admission timing se juda sawal..."></textarea>
           </div>
-
           <p class="form-error" id="formError" role="alert"></p>
-
-          <button type="submit" class="btn btn-whatsapp btn-block">Send Enquiry on WhatsApp &rarr;</button>
-          <p class="form-note">Demo Note: script.js me official school WhatsApp number dalte hi yeh live work karega.</p>
+          <button type="submit" class="btn btn-whatsapp btn-block" data-i18n="formBtn">Preview &amp; Send on WhatsApp &rarr;</button>
+          <p class="form-note">Privacy-safe: Form data kisi external server par save nahi hota.</p>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- Contact & Map -->
-  <section class="section section-tinted" id="contact">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Contact &amp; Location</span>
-        <h3>Visit Vanasthali Convent School</h3>
+  <!-- Interactive Parent FAQ Accordion -->
+  <section class="section section-tinted" id="faq">
+    <div class="container faq-wrap">
+      <div class="section-header reveal">
+        <span class="section-tag" data-i18n="faqTag">Parent &amp; School FAQ</span>
+        <h3 data-i18n="faqHeading">Aksar Pooche Jane Wale Sawal</h3>
       </div>
 
-      <div class="contact-grid">
-        <div class="contact-card">
-          <h4>School Office Details</h4>
-          <div class="contact-item">
-            <strong>Address:</strong>
-            <span>Vanasthali Convent School Campus, [Apna Exact Town/Road Address Dalein], Rajasthan</span>
-          </div>
-          <div class="contact-item">
-            <strong>Office Phone:</strong>
-            <span>+91 98XXX XXXXX (Official Office Number)</span>
-          </div>
-          <div class="contact-item">
-            <strong>Email:</strong>
-            <span>info@vanasthaliconvent.in (Placeholder)</span>
-          </div>
-          <div class="contact-item">
-            <strong>Office Hours:</strong>
-            <span>Monday – Saturday, 8:00 AM to 2:30 PM</span>
+      <div class="faq-list">
+        <div class="faq-item reveal">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Kya is website se bachhe phone chalane me busy ho jayenge?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-a">
+            <p>Nahi — yeh portal sirf <strong>parents aur admission enquiries</strong> ke liye banaya gaya hai. Isme videos, games, chat ya daily homework feed nahi hai. Parents 30 second me holiday notice, exam guidelines aur contact info dekh sakte hain.</p>
           </div>
         </div>
 
-        <div class="map-placeholder">
-          <div class="map-inner">
-            <div class="map-pin" aria-hidden="true">📍</div>
-            <h4>Google Maps Location Box</h4>
-            <p>Approval ke baad yahan Google Maps ka exact <strong>Embed Map</strong> iframe laga diya jayega taaki parents ek tap me directions le sakein.</p>
+        <div class="faq-item reveal">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Kya English aur Hindi dono medium ke alag sections hain?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-a">
+            <p>Haan, RBSE pattern par English aur Hindi dono mediums ke liye alag sections available hain. Upar diye gaye <strong>EN | हिंदी</strong> switch se poora portal dono bhashaon me padha ja sakta hai.</p>
           </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Class 11th aur 12th me kaunsi streams uplabdh hain?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-a">
+            <p>Senior Secondary wing me <strong>Science (PCM / PCB)</strong> aur <strong>Arts</strong> streams available hain.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Admission form bharne par data kahan save hota hai?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-a">
+            <p>Kisi bhi teesre server par koi student data store nahi hota. Form seedha ek formatted message banata hai jo approval ke baad official school WhatsApp number par bheja jata hai.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag" data-i18n="contactTag">Contact &amp; Location</span>
+        <h3 data-i18n="contactHeading">Visit Vanasthali Convent School</h3>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card reveal">
+          <h4>School Office Information</h4>
+          <div class="contact-item"><strong>Campus Address:</strong><span>Official road address approval ke baad update hoga</span></div>
+          <div class="contact-item"><strong>Office Phone:</strong><span>Official helpline number approval ke baad add hoga</span></div>
+          <div class="contact-item"><strong>Office Timings:</strong><span>Monday – Saturday, 8:00 AM to 2:30 PM</span></div>
+          <div class="contact-item"><strong>Board &amp; Classes:</strong><span>RBSE &bull; Nursery to 12th (Science &amp; Arts)</span></div>
+        </div>
+        <div class="map-placeholder reveal">
+          <div class="map-pin" aria-hidden="true">📍</div>
+          <h4>Google Maps Location Embed Ready</h4>
+          <p>School approval ke baad yahan official Google Maps pin embed kiya jayega taaki naye parents ek tap me directions le sakein.</p>
         </div>
       </div>
     </div>
@@ -449,20 +567,20 @@
     <div class="container footer-grid">
       <div>
         <h4>Vanasthali Convent School</h4>
-        <p>RBSE Affiliated | English &amp; Hindi Medium | Nursery to Class 12th (Science &amp; Arts).</p>
+        <p>Proposed Version 2.0 Website Prototype &bull; RBSE English &amp; Hindi Medium (Nursery to 12th — Science &amp; Arts).</p>
       </div>
       <div>
-        <h5>Quick Links</h5>
+        <h5>Quick Sections</h5>
         <ul class="footer-links">
           <li><a href="#notices">Notice Board</a></li>
-          <li><a href="#academics">Academics</a></li>
-          <li><a href="#facilities">Facilities</a></li>
+          <li><a href="#academics">Academic Streams</a></li>
+          <li><a href="#gallery">Campus Preview</a></li>
           <li><a href="#admission">Admission Enquiry</a></li>
         </ul>
       </div>
       <div>
-        <h5>Demo Status</h5>
-        <p>Yeh ek proposed website prototype hai. Official campus photos, phone number aur map school approval ke baad update honge.</p>
+        <h5>Prototype Notice</h5>
+        <p>Bina permission koi personal student data, official phone number ya private photo publish nahi ki gayi hai. Approval ke baad official content update hoga.</p>
       </div>
     </div>
     <div class="footer-bottom">
@@ -473,19 +591,60 @@
     </div>
   </footer>
 
+  <!-- Mobile App-Like Bottom Navigation Bar -->
+  <nav class="mobile-bottom-nav" aria-label="Quick Mobile Navigation">
+    <a href="#home" class="mbn-item active"><span>🏠</span><small>Home</small></a>
+    <a href="#notices" class="mbn-item"><span>📢</span><small>Notices</small></a>
+    <a href="#academics" class="mbn-item"><span>🎓</span><small>Streams</small></a>
+    <a href="#admission" class="mbn-item mbn-apply"><span>📝</span><small>Apply</small></a>
+    <a href="#faq" class="mbn-item"><span>❓</span><small>FAQ</small></a>
+  </nav>
+
   <!-- Notice Detail Modal -->
   <div class="modal-backdrop" id="noticeModal" aria-hidden="true">
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="modal-close" id="modalClose" aria-label="Close Notice">&times;</button>
+      <button type="button" class="modal-close" data-close="noticeModal" aria-label="Close">&times;</button>
       <span class="modal-date" id="modalDate"></span>
       <h4 id="modalTitle"></h4>
       <p id="modalDetail"></p>
-      <a href="#admission" class="btn btn-gold btn-sm" id="modalActionBtn">Go to Admission Form</a>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-gold btn-sm" id="copyNoticeBtn">Copy Notice Text</button>
+        <a href="#admission" class="btn btn-outline-red btn-sm" id="modalApplyLink">Enquire Now</a>
+      </div>
     </div>
   </div>
 
-  <!-- Floating Quick Button -->
-  <a href="#admission" class="floating-cta" aria-label="Admission Enquiry">Admissions Open</a>
+  <!-- WhatsApp Safe Demo Preview Modal -->
+  <div class="modal-backdrop" id="waPreviewModal" aria-hidden="true">
+    <div class="modal-box wa-modal" role="dialog" aria-modal="true" aria-labelledby="waModalTitle">
+      <button type="button" class="modal-close" data-close="waPreviewModal" aria-label="Close">&times;</button>
+      <span class="safe-pill" style="margin-bottom:8px;display:inline-block;">Demo Preview Mode</span>
+      <h4 id="waModalTitle">WhatsApp Enquiry Ready!</h4>
+      <p class="wa-sub">Approval ke baad yeh exact message school ke official WhatsApp number par direct open hoga:</p>
+      <div class="wa-bubble" id="waPreviewText"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-whatsapp btn-sm" id="copyWaBtn">Copy Message</button>
+        <button type="button" class="btn btn-outline-red btn-sm" data-close="waPreviewModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery Lightbox Modal -->
+  <div class="modal-backdrop" id="galleryModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="galModalTitle">
+      <button type="button" class="modal-close" data-close="galleryModal" aria-label="Close">&times;</button>
+      <span class="modal-date">Campus Preview Slot</span>
+      <h4 id="galModalTitle"></h4>
+      <div class="lightbox-art" id="galModalArt"></div>
+      <p id="galModalNote"></p>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Desktop Floating Button -->
+  <a href="#admission" class="floating-cta">Admissions Open</a>
 
   <script src="script.js"></script>
 </body>
